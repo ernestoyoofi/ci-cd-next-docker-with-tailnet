@@ -1,0 +1,28 @@
+# For Development Mode
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - database
+    restart: always
+    container_name: myapp
+    volumes:
+      - myapp-data:/app/public
+    environment:
+      NODE_ENV: production
+      STANDALONE_MODE: true
+      HOST: "0.0.0.0" # Change This Option For More Secure
+    ports:
+      - 3500:3000 # Expose / Public Port (Just Example)
+    networks:
+      - network_dev_noteday
+
+volumes:
+  myapp-data:
+
+networks:
+  myapp:
+    driver: bridge
+    name: myapp
